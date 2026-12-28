@@ -1,9 +1,16 @@
 name: probe
 on:
-  workflow_dispatch:
+  workflow_dispatch
 jobs:
-  probe:
+  a_std:
     runs-on: macos-26
-    steps:
-      - name: echo
-        run: echo "probe mac ok"; sw_vers
+    steps: [run: echo std; sw_vers]
+  b_xl:
+    runs-on: macos-26-xlarge
+    steps: [run: echo xl; sw_vers]
+  c_intel:
+    runs-on: macos-26-intel
+    steps: [run: echo intel; sw_vers]
+  d_large:
+    runs-on: macos-26-large
+    steps: [run: echo large; sw_vers]
